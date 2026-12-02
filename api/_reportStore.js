@@ -10,6 +10,8 @@ export const TTL_SECONDS = 90 * 24 * 60 * 60;
 export const STATUSES = [
   'received', 'seen', 'in_progress', 'need_info', 'cannot_reproduce', 'fixed_next', 'fixed',
   'planned', 'added', 'wont_fix', 'duplicate', 'not_a_bug', 'not_launcher',
+  // "Fix it on your side" answers
+  'network_issue', 'disk_full', 'update_launcher', 'antivirus_blocked', 'secure_connection', 'service_down',
 ];
 
 // 31 characters, no 0/O/1/I/L (easy to misread). 31^10 is about 8e14 (~49 bits): not guessable.
@@ -83,11 +85,6 @@ async function readRecord(id) {
   }
 }
 
-/**
- * Bot: ask the launcher that sent this report to stop sending new ones for a while. Nothing about the sender is
- * stored: the launcher learns about it the next time it asks for its report statuses and then blocks itself.
- * Returns the end time in epoch ms, or null when the ID does not exist.
- */
 export async function setCooldown(id, minutes) {
   const current = await readRecord(id);
   if (!current) return null;
