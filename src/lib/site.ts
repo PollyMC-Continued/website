@@ -49,6 +49,7 @@ export const platforms: Platform[] = [
 		assets: [
 			{ match: '-x86_64.AppImage', label: 'AppImage' },
 			{ match: '-Linux-x86_64.deb', label: 'Debian Package (.deb)'},
+			{ match: '.pkg.tar.zst', label: 'Arch Package (.pkg.tar.zst)', secondary: true },
 			{ match: '-Linux-x86_64.tar.gz', label: 'Tar Archive (.tar.gz)', secondary: true },
 		],
 	},
